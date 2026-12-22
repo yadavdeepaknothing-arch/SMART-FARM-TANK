@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Farm Tank | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">💧</div>
+            <div>
+                <h2>FarmTank</h2>
+                <small>SMART WATER SYSTEM</small>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <button class="nav-link active" data-page="monitoring">
+                <span>◉</span> Water Monitoring
+            </button>
+
+            <button class="nav-link" data-page="pump">
+                <span>⚙</span> Pump Management
+            </button>
+
+            <button class="nav-link" data-page="reports">
+                <span>▤</span> Notifications & Reports
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot" id="sidebarDot"></span>
+            <div>
+                <strong id="sidebarConnection">Connecting...</strong>
+                <small>ESP32 connection</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">SMART FARM TANK / DASHBOARD</p>
+                <h1 id="pageTitle">Water Monitoring</h1>
+                <p id="pageSubtitle">Real-time water level monitoring and tank status</p>
+            </div>
+
+            <div class="connection-badge" id="connectionBadge">
+                <span class="status-dot"></span>
+                <span id="connectionText">Connecting...</span>
+            </div>
+        </header>
+
+        <!-- WATER MONITORING -->
+
+        <section class="page active" id="monitoring">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="banner-label">SMART WATER MANAGEMENT</span>
+                    <h2>Monitor your tank intelligently.</h2>
+                    <p>Live tank measurements powered by ESP32.</p>
+                </div>
+                <div class="banner-icon">🌿</div>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon green-icon">💧</div>
+                    <p>WATER LEVEL</p>
+                    <h2 id="waterLevel">-- cm</h2>
+                    <small>Usable water depth</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon gold-icon">📊</div>
+                    <p>TANK CAPACITY</p>
+                    <h2 id="waterPercentage">--%</h2>
+                    <small>Estimated filling percentage</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue-icon">📡</div>
+                    <p>SENSOR DISTANCE</p>
+                    <h2 id="sensorDistance">-- cm</h2>
+                    <small>Ultrasonic sensor reading</small>
+                </article>
+
+            </div>
+
+            <div class="monitor-grid">
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Tank Overview</h3>
+                            <p>Live visualization of water inside the tank</p>
+                        </div>
+                        <span class="live-label">● LIVE</span>
+                    </div>
+
+                    <div class="tank-wrapper">
+
+                        <div class="tank-scale">
+                            <span>10 cm</span>
+                            <span>7.5 cm</span>
+                            <span>5 cm</span>
+                            <span>2.5 cm</span>
+                            <span>0 cm</span>
+                        </div>
+
+                        <div class="tank">
+                            <div class="water" id="tankWater"></div>
+
+                            <div class="tank-label">
+                                <strong id="tankPercentage">--%</strong>
+                                <span>WATER LEVEL</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="tank-footer">
+                        <span>Usable tank depth</span>
+                        <strong>10 cm</strong>
+                    </div>
+
+                </article>
+
+                <article class="panel details-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Tank Information</h3>
+                            <p>Current system information</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Tank status</span>
+                        <strong id="tankStatus">Waiting...</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Last updated</span>
+                        <strong id="lastUpdated">--</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Sensor connection</span>
+                        <strong id="sensorStatus">Checking...</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Pump request</span>
+                        <strong id="pumpRequestStatus">None</strong>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>System information</strong>
+                        <p>
+                            The system continuously receives tank measurements
+                            from the ESP32 and updates the dashboard.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- PUMP MANAGEMENT -->
+
+        <section class="page" id="pump">
+
+            <div class="welcome-banner green-banner">
+                <div>
+                    <span class="banner-label">SYSTEM CONTROL</span>
+                    <h2>Pump Management</h2>
+                    <p>Manage and control the physical pump motor.</p>
+                </div>
+                <div class="banner-icon">⚙️</div>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon green-icon">⚙️</div>
+                    <p>PUMP REQUEST</p>
+                    <h2 id="pumpCurrentStatus">NONE</h2>
+                    <small>Pump request status</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon gold-icon">🛡️</div>
+                    <p>ESP32 ACKNOWLEDGEMENT</p>
+                    <h2 id="pumpAcknowledgement">WAITING</h2>
+                    <small>Command response</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue-icon">📡</div>
+                    <p>PHYSICAL PUMP STATUS</p>
+                    <h2 id="physicalPumpStatus">OFF</h2>
+                    <small>Actual motor operation</small>
+                </article>
+
+            </div>
+
+            <article class="panel pump-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Pump Management</h3>
+                        <p>Control and monitor physical pump commands</p>
+                    </div>
+
+                    <span class="mode-label">RELAY ENABLED</span>
+                </div>
+
+                <div class="pump-controls">
+
+                    <div class="control-card start-card">
+                        <div class="control-icon">▶</div>
+
+                        <h3>Start Pump</h3>
+
+                        <p>
+                            Send a start command to energize the pump relay.
+                        </p>
+
+                        <button
+                            class="action-button start-button"
+                            id="approvePump">
+                            Start Pump
+                        </button>
+                    </div>
+
+                    <div class="control-card stop-card">
+                        <div class="control-icon">■</div>
+
+                        <h3>Stop Pump</h3>
+
+                        <p>
+                            Send a stop command to turn off the pump relay.
+                        </p>
+
+                        <button
+                            class="action-button stop-button"
+                            id="stopPump">
+                            Stop Pump
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="command-message" id="pumpMessage">
+                    No command has been sent yet.
+                </div>
+
+                <div class="detail-row">
+                    <span>Command ID</span>
+                    <strong id="pumpCommandId">--</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Backend pump status</span>
+                    <strong id="pumpBackendStatus">UNKNOWN</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Physical control</span>
+                    <strong id="physicalStatus">ENABLED</strong>
+                </div>
+
+                <div class="hardware-notice">
+                    <strong>Physical relay control enabled</strong>
+                    <p>
+                        Commands sent from this dashboard will energize or
+                        de-energize the ESP32 pump relay. The pump will
+                        automatically stop if the tank is full or if the
+                        sensor disconnects.
+                    </p>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- NOTIFICATIONS AND REPORTS -->
+
+        <section class="page" id="reports">
+
+            <div class="welcome-banner gold-banner">
+                <div>
+                    <span class="banner-label">SYSTEM ACTIVITY</span>
+                    <h2>Notifications & Reports</h2>
+                    <p>Review system events and recent tank readings.</p>
+                </div>
+                <div class="banner-icon">📋</div>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon green-icon">🔔</div>
+                    <p>NOTIFICATIONS</p>
+                    <h2 id="notificationCount">0</h2>
+                    <small>Recorded system events</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon gold-icon">📈</div>
+                    <p>RECENT READINGS</p>
+                    <h2 id="readingCount">0</h2>
+                    <small>Measurements stored in this session</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue-icon">🕒</div>
+                    <p>LAST UPDATE</p>
+                    <h2 id="reportLastUpdate">--</h2>
+                    <small>Latest received measurement</small>
+                </article>
+
+            </div>
+
+            <article class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>System Notifications</h3>
+                        <p>Recent connection and water-level events</p>
+                    </div>
+
+                    <span class="live-label">ACTIVITY</span>
+                </div>
+
+                <ul class="activity-list" id="notificationList">
+                    <li>No notifications yet.</li>
+                </ul>
+
+            </article>
+
+            <article class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Water Reading History</h3>
+                        <p>Recent measurements received from ESP32</p>
+                    </div>
+                </div>
+
+                <ul class="history-list" id="readingHistory">
+                    <li>Waiting for the first reading...</li>
+                </ul>
+
+            </article>
+
+        </section>
+
+        <footer>
+            <span>SMART FARM TANK SYSTEM</span>
+            <span>ESP32 • FLASK • LIVE MONITORING</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
